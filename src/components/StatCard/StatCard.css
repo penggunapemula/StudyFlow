@@ -1,0 +1,11 @@
+.stat-card { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; }
+.stat-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px; }
+.tone-primary { background: var(--primary-soft); color: var(--primary); }
+.tone-purple { background: var(--secondary-soft); color: var(--secondary); }
+.tone-success { background: var(--success-soft); color: var(--success); }
+.tone-warning { background: var(--warning-soft); color: var(--warning); }
+.tone-danger { background: var(--danger-soft); color: var(--danger); }
+.stat-text { display: flex; flex-direction: column; min-width: 0; }
+.stat-label { color: var(--text-muted); font-size: 0.82rem; font-weight: 550; }
+.stat-value { white-space: nowrap; font-size: clamp(1.3rem, 1.7vw, 1.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat-hint { color: var(--text-faint); font-size: 0.78rem; margin-top: 2px; }

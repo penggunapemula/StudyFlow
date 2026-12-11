@@ -1,0 +1,2 @@
+/* App-level overrides live here; component styles sit beside their components. */
+#root { min-height: 100vh; }

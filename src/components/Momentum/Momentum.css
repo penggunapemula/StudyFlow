@@ -1,0 +1,59 @@
+.momentum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; }
+.momentum > .card-head, .momentum > .ach-head, .momentum > .ach-grid { grid-column: 1 / -1; }
+@media (max-width: 1100px) { .momentum { grid-template-columns: minmax(0, 1fr); } .heat-wrap { max-width: 100%; } }
+.momentum .card-head { margin-bottom: 0; }
+.xp-note { font-size: 0.78rem; }
+.mo-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.mo-level { display: flex; align-items: center; gap: 16px; flex: 1 1 300px; min-width: 0; }
+.level-orb {
+  position: relative; flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+  background: var(--grad); color: #fff; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.04em;
+  box-shadow: 0 14px 30px -10px var(--primary-glow), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+.level-orb::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--primary-soft); }
+.level-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.level-text strong { font-size: 1.15rem; line-height: 1.1; }
+.level-text small { color: var(--text-muted); }
+.level-text .progress { margin: 4px 0 2px; }
+
+.mo-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.mo-stats li {
+  display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: center; padding: 10px 16px; min-width: 112px;
+  border-radius: 16px; background: var(--surface-2); color: var(--text-muted);
+}
+.mo-stats li strong { font-size: 1.35rem; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.mo-stats li small { grid-column: 1 / -1; font-size: 0.74rem; }
+.mo-stats li.hot { background: var(--warning-soft); color: var(--warning); }
+.mo-stats li.hot svg { animation: flicker 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(-4deg); } }
+
+.heat-wrap { overflow-x: auto; padding-bottom: 4px; }
+.heat { display: flex; gap: 4px; width: max-content; }
+.heat-col { display: flex; flex-direction: column; gap: 4px; }
+.heat-cell { display: block; width: 18px; height: 18px; border-radius: 5px; background: var(--surface-2); transition: transform 0.2s var(--spring); }
+.heat-col .heat-cell:hover { transform: scale(1.35); }
+.heat-cell.lv1 { background: color-mix(in srgb, var(--primary) 22%, var(--surface-2)); }
+.heat-cell.lv2 { background: color-mix(in srgb, var(--primary) 45%, var(--surface-2)); }
+.heat-cell.lv3 { background: color-mix(in srgb, var(--primary) 72%, var(--surface-2)); }
+.heat-cell.lv4 { background: var(--primary); box-shadow: 0 0 10px -2px var(--primary-glow); }
+.heat-cell.future { opacity: 0.35; }
+.heat-legend { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 0.74rem; color: var(--text-faint); }
+.heat-legend .heat-cell { width: 12px; height: 12px; border-radius: 4px; }
+.heat-legend span:first-child { margin-right: 4px; } .heat-legend span:last-child { margin-left: 4px; }
+
+.ach-head { display: flex; align-items: center; gap: 10px; margin-bottom: -12px; }
+.ach-head h3 { font-size: 0.95rem; }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.ach {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--surface-2);
+  border: 1px solid transparent; transition: transform 0.3s var(--ease), border-color 0.2s, background-color 0.2s;
+}
+.ach:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.ach-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--surface-solid); color: var(--text-faint); }
+.ach.on { background: var(--primary-soft); }
+.ach.on .ach-icon { background: var(--grad); color: #fff; box-shadow: 0 8px 18px -8px var(--primary-glow); }
+.ach-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ach-text strong { font-size: 0.9rem; }
+.ach-text small { color: var(--text-muted); font-size: 0.78rem; }
+.ach:not(.on) .ach-text strong { color: var(--text-muted); }
+.ach .progress { height: 6px; margin-top: 6px; }
