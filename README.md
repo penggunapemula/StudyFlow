@@ -38,7 +38,7 @@ IPK = (IPK_sebelumnya × SKS_sebelumnya + Σ(SKS × bobot semester)) / (SKS_sebe
 
 Skala nilai: A = 4.00, AB = 3.50, B = 3.00, BC = 2.50, C = 2.00, D = 1.00, E = 0.00.
 
-## Arsitektur singkat
+## Arsitektur 
 
 - `src/context/StudyFlowContext.jsx` – satu sumber data global (React Context). Seluruh halaman membaca dan menulis state yang sama, sehingga dashboard otomatis ikut berubah.
 - `src/hooks/useLocalStorage.js` – menyimpan state ke satu key LocalStorage (`studyflow:data:v1`) secara otomatis.
@@ -46,13 +46,6 @@ Skala nilai: A = 4.00, AB = 3.50, B = 3.00, BC = 2.50, C = 2.00, D = 1.00, E = 0
 - Setiap halaman di `src/pages/<Nama>/` terdiri dari `.jsx` (tampilan), `.js` (logika/hook halaman), dan `.css`.
 - Timer Pomodoro berjalan di `TimerProvider` (di `FocusTimer.js`) sehingga hitung mundur tetap aktif ketika berpindah halaman. Sisa waktu selalu dihitung dari `Date.now()`, bukan dari jumlah tick interval.
 
-## Deploy ke Vercel
-
-1. Push project ke GitHub.
-2. Import repository di Vercel. Framework terdeteksi sebagai **Vite**.
-3. Build command `npm run build`, output directory `dist` (sudah diatur di `vercel.json`).
-
-`vercel.json` memuat rewrite ke `/index.html` agar refresh pada route seperti `/tasks` tidak menghasilkan 404. Tidak ada environment variable yang dibutuhkan.
 
 ## Catatan
 
